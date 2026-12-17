@@ -25,15 +25,25 @@
 <meta name="twitter:image" content="https://saveus-book.github.io/ssireum-test/ssireum-newyear-2027-assets/newyear-og-words.jpg">
 <link rel="preload" as="image" href="../ssireum-test/ssireum-newyear-2027-assets/ready-words.webp">
 <link rel="stylesheet" href="../ssireum-test/ssireum-newyear-2027-assets/card.css?v=2027.1.14">
-<script src="../ssireum-test/ssireum-newyear-2027-assets/card.js?v=2027.1.14" defer></script>
+<script src="../ssireum-test/ssireum-newyear-2027-assets/card-scrub-v1.js" defer></script>
+<style>
+.stage-bottom:has(.ss-seek){padding-bottom:0}
+.ss-timeline.ss-seek{--played:0%;height:32px;margin:0;overflow:visible;background:linear-gradient(to right,#ffc17f 0 var(--played),#fff2db54 var(--played) 100%) center/100% 4px no-repeat;cursor:pointer;touch-action:none}
+.ss-seek::-webkit-slider-runnable-track{height:4px;background:transparent}
+.ss-seek::-moz-range-track{height:4px;background:transparent}
+.ss-seek::-webkit-slider-thumb{appearance:none;width:10px;height:10px;margin-top:-3px;border:0;border-radius:50%;background:#ffd6a5}
+.ss-seek::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#ffd6a5}
+.ss-seek:focus-visible{outline:2px solid #ffdfb2;outline-offset:0}
+.ss-seek:disabled{cursor:default;opacity:.5}
+</style>
 </head>
 <body>
 <main lang="ko" class="card" data-stage="0" data-card-share="public" data-await-start="true">
   <section class="stage" aria-label="2027년 씨름 응원카드">
     <div class="art" aria-hidden="true">
       <img class="ss-opening-poster" src="../ssireum-test/ssireum-newyear-2027-assets/ready-words.webp" alt="" fetchpriority="high" decoding="async">
-      <video id="film" class="ss-film" src="../ssireum-test/ssireum-newyear-2027-assets/ssireum-film-words.mp4" poster="../ssireum-test/ssireum-newyear-2027-assets/ready-words.webp" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
-      <img class="ss-fallback-poster" src="../ssireum-test/ssireum-newyear-2027-assets/end-words.webp" alt="" decoding="async">
+      <video id="film" class="ss-film" src="../ssireum-test/ssireum-newyear-2027-assets/ssireum-film-standing.mp4" poster="../ssireum-test/ssireum-newyear-2027-assets/ready-words.webp" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+      <img class="ss-fallback-poster" src="../ssireum-test/ssireum-newyear-2027-assets/end-fixed.webp" alt="" decoding="async">
       <div class="wash"></div>
     </div>
     <header class="brandline">
@@ -49,7 +59,7 @@
       <h1 id="hero-title" tabindex="-1">당신의 씨름은<br>무엇인가?</h1>
     </div>
     <div class="stage-bottom">
-      <progress class="ss-timeline" id="timeline" aria-label="카드 재생 진행률" max="100" value="0"></progress>
+      <input type="range" class="ss-timeline ss-seek" id="timeline" aria-label="영상 재생 위치" aria-valuetext="0초 / 10초" min="0" max="1000" step="1" value="0" disabled>
       <span id="step-count" class="step-count">01 / 05</span>
     </div>
   </section>
@@ -65,8 +75,7 @@
       <button type="button" class="ss-skip" id="skip" disabled>인사 바로 보기 <span aria-hidden="true">›</span></button>
     </div>
     <div class="after" id="after" hidden>
-      <a id="test-link" class="test" href="https://saveus-book.github.io/ssireum-test/" target="_blank" rel="noopener noreferrer">씨름력 테스트 하기 <span aria-hidden="true">↗</span></a>
-      <button type="button" class="replay" id="replay">다시 보기</button>
+      <a id="test-link" class="test" style="font-size:24px" href="https://saveus-book.github.io/ssireum-test/" target="_blank" rel="noopener noreferrer">씨름력 테스트 하기 <span aria-hidden="true">↗</span></a>
       <section class="ss-forward" aria-labelledby="forward-title">
         <h2 id="forward-title">내 이름으로 이어 보내기</h2>
         <label for="sender-name">보내는 사람의 이름 또는 별명</label>
