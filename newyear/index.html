@@ -36,6 +36,11 @@
 .ss-seek:focus-visible{outline:2px solid #ffdfb2;outline-offset:0}
 .ss-seek:disabled{cursor:default;opacity:.5}
 </style>
+<style>
+#test-link{margin:0 0 8px;padding-inline:34px;white-space:nowrap}
+@media (max-width:649px){.card[data-fallback="true"] .ss-fallback-poster{object-position:30% center}}
+</style>
+
 </head>
 <body>
 <main lang="ko" class="card" data-stage="0" data-card-share="public" data-await-start="true">
@@ -75,7 +80,8 @@
       <button type="button" class="ss-skip" id="skip" disabled>인사 바로 보기 <span aria-hidden="true">›</span></button>
     </div>
     <div class="after" id="after" hidden>
-      <a id="test-link" class="test" style="font-size:24px" href="https://saveus-book.github.io/ssireum-test/" target="_blank" rel="noopener noreferrer">나의 씨름력 테스트 하기 <span aria-hidden="true">↗</span></a>
+      <a id="test-link" class="test" style="font-size:24px" href="https://saveus-book.github.io/ssireum-test/" target="_blank" rel="noopener noreferrer">나의 씨름력 테스트 <span aria-hidden="true">↗</span></a>
+
       <section class="ss-forward" aria-labelledby="forward-title">
         <h2 id="forward-title">내 이름으로 이어 보내기</h2>
         <label for="sender-name">보내는 사람의 이름 또는 별명</label>
@@ -98,5 +104,10 @@
   </section>
 </main>
 <noscript><p class="copy">당신의 씨름을 응원합니다!</p></noscript>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+document.getElementById('skip').addEventListener('click', () => {document.querySelector('.card').dataset.fallback = 'true';});
+});
+</script>
 </body>
 </html>
