@@ -113,6 +113,19 @@ function scrollPaint(){
 const paint=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(scrollPaint);};addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint,{passive:true});addEventListener('pageshow',paint);paint();
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(items=>{for(const item of items)if(item.isIntersecting){item.target.classList.add('is-seen');observer.unobserve(item.target);}}, {threshold:.55});document.querySelectorAll('.line-focus').forEach(x=>observer.observe(x));}else document.querySelectorAll('.line-focus').forEach(x=>x.classList.add('is-seen'));
 })();
+</script>
+<script>
+(() => {
+ if(window.parent===window || new URLSearchParams(location.search).get('embed')!=='tistory')return;
+ const host='https://saveus-editor.tistory.com', bottom=document.querySelector('footer');
+ let last=0, frame=0;
+ const send=()=>{frame=0;const height=Math.ceil(bottom.getBoundingClientRect().bottom+scrollY)+2;if(height!==last){last=height;parent.postMessage({type:'saveus-gear-height-v1',height},host);}};
+ const measure=()=>{if(!frame)frame=requestAnimationFrame(send);};
+ addEventListener('message',event=>{if(event.source===parent && event.origin===host && event.data==='saveus-gear-measure-v1'){last=0;measure();}});
+ addEventListener('load',measure);addEventListener('resize',measure);document.fonts?.ready.then(measure);
+ if('ResizeObserver' in window){const observer=new ResizeObserver(measure);observer.observe(document.querySelector('main'));observer.observe(bottom);}
+ measure();
+})();
 </script></body></html>
 
 <!-- Embedded font licenses:
